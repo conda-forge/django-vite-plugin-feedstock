@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-vite-plugin
+  version: "5.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-vite-plugin/django_vite_plugin-${{ version }}.tar.gz
+  sha256: ec29900b34f23d4db65f72e71773cb6c2232bc41b197f99650794cccb3477294
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - django_vite_plugin
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Vite build tools integration for django
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/protibimbok/django-vite-plugin
+
+extra:
+  recipe-maintainers:
+    - rxm7706
